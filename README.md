@@ -1,6 +1,6 @@
 # Vanlife project
 
-It's a project from a Scrimba course (Advanced React), which I rebuilt and improved. Users can browse vans and see their details. Hosts can log in to see their own vans and reviews. Try [Vanlife] 🚐
+It's a project from a Scrimba course (Advanced React), which I rebuilt and improved. Users can browse vans and see their details. Hosts can log in to see their own vans and reviews. Try [Vanlife](https://vanliberty.netlify.app/) 🚐
 
 ## Extra Features
 
