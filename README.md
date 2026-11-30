@@ -49,7 +49,6 @@ The Scrimba project uses a fake server (Mirage JS). I made these changes:
 - How to protect routes with a layout route and send the user back to the page they wanted.
 - How to handle errors with `try / catch / finally`, and why an error must be thrown in the API function and caught in the component.
 - The difference between `useNavigate` (in code) and `Navigate` (in the render).
-- How `setState` works: pass the new value, or a function that returns it.
 - How to write **Firestore security rules** to protect the data.
 - How to deploy a React app with GitHub and Netlify.
 
