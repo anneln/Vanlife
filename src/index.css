@@ -1,0 +1,627 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #fff7ed;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-home {
+  flex: 1;
+}
+
+nav > a {
+  text-decoration: none;
+  color: #4d4d4d;
+  font-weight: 600;
+  padding: 5px 20px;
+}
+
+.site-title {
+  font-size: 28px;
+  text-transform: uppercase;
+  font-weight: 800;
+  text-decoration: none;
+  color: black;
+  margin-right: auto;
+}
+
+header {
+  display: flex;
+  padding: 2rem;
+}
+
+header a:hover {
+  color: #161616;
+  text-decoration: underline;
+}
+.user-menu {
+  position: relative;
+  display: inline-block;
+}
+
+.user-menu-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: inherit;
+  color: inherit;
+}
+
+.user-submenu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 8px 12px;
+  white-space: nowrap;
+  z-index: 10;
+}
+
+.user-submenu button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+}
+
+.page {
+  padding: 1.8rem;
+}
+
+p {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: 2.25rem;
+  font-weight: 800;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+.home-title {
+  color: #fff;
+}
+
+p.home-description {
+  color: #fff;
+}
+
+.link-button {
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+  border: none;
+  padding: 0.75rem 1.375rem;
+  color: initial;
+  font-weight: 700;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: transform 0.1s ease-in-out;
+}
+
+.link-button:hover {
+  transform: translate(1px, 1px);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem;
+  flex: 1;
+}
+
+/*home*/
+.main-layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-home {
+  background-image: url("assets/hero.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  flex: 1;
+}
+
+.find-btn,
+.return-btn {
+  padding: 1rem;
+  display: block;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  border: none;
+  width: 100%;
+  margin-top: 3rem;
+}
+
+.find-btn {
+  background: #ff8c38;
+}
+.find-btn:hover {
+  background-color: #e5762c;
+}
+
+/*About*/
+.about-hero {
+  display: block;
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+  object-position: center;
+}
+
+h1.about-title {
+  color: #161616;
+  font-weight: 700;
+}
+
+p.about-description {
+  color: #161616;
+}
+
+.cta-about {
+  border-radius: 5px;
+  background: #ffcc8d;
+  padding: 2rem;
+  margin-top: 2rem;
+}
+
+.about-btn {
+  border-radius: 10px;
+  background: #161616;
+  color: #fff;
+  display: inline-flex;
+  padding: 12px 22px 13px 22px;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+  border: none;
+}
+
+.about-btn:hover {
+  background-color: #e5762c;
+}
+
+/*Vans*/
+
+.vans-list-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  justify-items: center;
+  gap: 2.4rem;
+}
+
+.van-cards img {
+  max-width: 100%;
+  border-radius: 5px;
+}
+
+.vans-infos {
+  display: flex;
+  justify-content: space-between;
+}
+
+.vans-infos h2 {
+  font-size: 1.25rem;
+}
+.vans-price {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+
+.vans-price p {
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.vans-price .per-day {
+  margin-top: -1rem;
+  font-size: 0.875rem;
+}
+
+.vans-cards a {
+  color: #161616;
+  text-decoration: none;
+}
+
+/*Filters*/
+
+.van-type-badge {
+  display: inline-block;
+  height: 34px;
+  padding: 6px 26px;
+  font-weight: 500;
+  border-radius: 5px;
+  background-color: #ffead0;
+  color: #4d4d4d;
+  border: none;
+  cursor: pointer;
+}
+
+.van-type-badge.simple:hover,
+.van-type-badge.simple.selected {
+  background-color: #e17654;
+  color: #ffead0;
+}
+.van-type-badge.rugged:hover,
+.van-type-badge.rugged.selected {
+  background-color: #115e59;
+  color: #ffead0;
+}
+.van-type-badge.luxury:hover,
+.van-type-badge.luxury.selected {
+  background-color: #161616;
+  color: #ffead0;
+}
+.clear-filters {
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+  background-color: #fff7ed;
+  color: #4d4d4d;
+}
+
+.filters-container {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.loading {
+  margin-left: 2rem;
+}
+/*van detail*/
+
+.back-btn {
+  color: #201f1d;
+  font-weight: 600;
+}
+
+.fa-arrow-left {
+  padding-right: 0.5rem;
+}
+.van-details {
+  display: flex;
+  flex-direction: column;
+  color: #161616;
+}
+
+.van-details img {
+  border-radius: 5px;
+  padding: 1rem 0;
+}
+
+.van-detail h2 {
+  font-size: 2rem;
+  margin-bottom: 0;
+}
+
+.van-price {
+  color: #161616;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.van-span {
+  align-self: start;
+}
+
+.price-per-day {
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+/*host*/
+.host-nav {
+  display: flex;
+}
+
+.host-nav a {
+  text-decoration: none;
+  color: #4d4d4d;
+  font-weight: 500;
+  padding: 5px 20px;
+}
+
+.host-nav a:hover {
+  color: #161616;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+/*income*/
+.income-card {
+  border-radius: 5px;
+  background: #ffead0;
+  padding: 2rem;
+}
+.income-card a,
+.reviews-card a {
+  color: #4d4d4d;
+  font-weight: 700;
+}
+.income-dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.income-total {
+  color: #161616;
+  font-size: 3rem;
+  font-weight: 800;
+}
+.transactions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 32px 0 16px;
+}
+
+.transaction-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 24px 20px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+/*Reviews*/
+.reviews-card {
+  border-radius: 5px;
+  background: #ffddb2;
+  padding: 2rem;
+  justify-content: space-between;
+}
+.reviews-header,
+.average-section,
+.reviews-card,
+.reviews-score {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.reviews-card h2 {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #161616;
+}
+
+.rating-bars {
+  margin: 1rem 0 1.5rem;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.bar-label {
+  color: #4d4d4d;
+  font-weight: 500;
+  width: 3.5rem;
+}
+
+.bar-track {
+  width: 335px;
+  height: 8px;
+  background: #b9b9b9;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: #ff8c38;
+}
+
+.bar-percent {
+  width: 40px;
+  text-align: right;
+  font-size: 14px;
+}
+.star {
+  color: #ff8c38;
+}
+.rating-review {
+  display: flex;
+  gap: 4px;
+}
+
+.rating-review i {
+  font-size: 18px;
+}
+
+.review-container {
+  border-bottom: solid 1px #c7c7c7;
+  padding: 1.5rem 0;
+}
+
+/*vans-user*/
+
+.vans-user-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.vans-user-cards {
+  border-radius: 6px;
+  background: #fff;
+  padding: 1.5rem;
+}
+
+.vans-user-cards a {
+  text-decoration: none;
+  color: #161616;
+  display: flex;
+}
+
+.vans-user-cards img {
+  width: 100px;
+  height: auto;
+  border-radius: 7px;
+}
+
+.vans-user-infos {
+  display: flex;
+  flex-direction: column;
+  padding-left: 1rem;
+  justify-content: center;
+}
+
+.vans-user-infos h2 {
+  margin-bottom: 0;
+}
+
+/*van user details*/
+
+.vanhost-details {
+  display: flex;
+  margin-bottom: 1.5rem;
+}
+
+.vanhost-infos {
+  padding-left: 1rem;
+  align-content: center;
+}
+
+.vanhost-infos h2 {
+  padding-top: 1rem;
+}
+
+.host-van-detail-container {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 6px;
+  margin: 1rem 2rem;
+}
+
+.van-nav {
+  margin-bottom: 1.5rem;
+}
+
+.submenu-detail {
+  padding-left: 1rem;
+}
+
+/*user account*/
+
+form {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.user-page h1 {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+input {
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  background: #fff;
+  width: 100%;
+  padding: 9px 13px;
+  color: #4d4d4d;
+  border: 1px solid #d1d5db;
+  margin-bottom: 0.2rem;
+}
+
+.user-description-link {
+  margin-top: 3rem;
+  text-align: center;
+  color: #161616;
+  font-weight: 500;
+}
+
+.link-create-account {
+  color: #ff8c38;
+  font-weight: 700;
+}
+
+.logout-btn {
+  align-items: center;
+}
+
+/*sad path*/
+.login-first,
+.error-message {
+  text-align: center;
+  color: #eb2a47;
+}
+
+/*404*/
+.return-btn {
+  background-color: #161616;
+  color: #fff;
+  text-align: center;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+/*Footer*/
+footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #252525;
+  color: #aaaaaa;
+  font-size: 0.875rem;
+  padding: 2rem;
+  margin-top: auto;
+}
+
+@media (max-width: 768px) {
+  .about-hero {
+    height: 180px;
+  }
+
+  .main {
+    padding: 1rem;
+  }
+
+  h1.about-title {
+    font-size: 1.5rem;
+  }
+
+  p.about-description {
+    font-size: 0.875rem;
+  }
+
+  .cta-about {
+    padding: 1rem;
+  }
+}
