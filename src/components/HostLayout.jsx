@@ -9,7 +9,7 @@ export default function HostLayout() {
   };
   return (
     <Fragment>
-      <nav className="host-nav">
+      <nav className="host-nav" aria-label="Host">
         <NavLink
           to="/host"
           end

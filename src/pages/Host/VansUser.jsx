@@ -23,10 +23,14 @@ export default function HostVans() {
     loadVans();
   }, []);
   if (loading) {
-    return <h1 className="loading">Loading…</h1>;
+    return (
+      <h1 className="loading" role="status">
+        Loading…
+      </h1>
+    );
   }
   if (error) {
-    return <p>There was an error: {error.message}</p>;
+    return <p role="alert">There was an error: {error.message}</p>;
   }
   return (
     <div className="page">

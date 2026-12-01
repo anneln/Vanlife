@@ -51,37 +51,41 @@ export default function User() {
         )}
         <h1>Sign in to your account</h1>
         {error?.message && (
-          <h3 className="error-message">
+          <h3 className="error-message" role="alert">
             there were an error: {error.message}
           </h3>
         )}
         <form
           onSubmit={handleSubmit}
-          role="form"
           className="form-user"
           aria-label="user sign in"
         >
           <div className="form-user">
-            <label htmlFor="email"> </label>
+            <label htmlFor="email" className="visually-hidden">
+              Email address
+            </label>
             <input
               type="email"
               name="email"
-              onChange={handleChange}
               id="email"
               placeholder=" Email address"
               aria-label="email address"
+              onChange={handleChange}
               value={loginFormData.email}
               required
             />
 
-            <label htmlFor="password"> </label>
+            <label htmlFor="password" className="visually-hidden">
+              Password
+            </label>
             <input
               type="password"
               name="password"
-              onChange={handleChange}
               id="password"
               placeholder=" Password"
+              autoComplete="current-password"
               aria-label="password"
+              onChange={handleChange}
               value={loginFormData.password}
               required
             />
@@ -99,7 +103,7 @@ export default function User() {
 
         <p className="user-description-link">
           Don’t have an account?
-          <a className="link-create-account"> Create one now</a>
+          <span className="link-create-account"> Create one now</span>
         </p>
       </div>
     </Fragment>

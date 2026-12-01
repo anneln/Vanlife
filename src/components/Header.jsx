@@ -22,7 +22,7 @@ export default function Header() {
       <Link to="/" className="site-title">
         #Vanlife
       </Link>
-      <nav>
+      <nav aria-label="Main">
         <NavLink
           to="host"
           style={({ isActive }) => (isActive ? activeStyle : null)}
@@ -49,7 +49,7 @@ export default function Header() {
               aria-label="User menu"
               aria-expanded={menuOpen}
             >
-              <i className="fa-regular fa-user"></i>
+              <i className="fa-regular fa-user" aria-hidden="true"></i>
             </button>
             {menuOpen && (
               <div className="user-submenu">
@@ -58,8 +58,8 @@ export default function Header() {
             )}
           </div>
         ) : (
-          <NavLink to="login">
-            <i className="fa-regular fa-user"></i>
+          <NavLink to="login" aria-label="Log in">
+            <i className="fa-regular fa-user" aria-hidden="true"></i>
           </NavLink>
         )}
       </nav>

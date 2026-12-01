@@ -29,10 +29,14 @@ export default function VansUserDetail() {
     loadVans();
   }, [params.id]);
   if (loading) {
-    return <h1 className="loading">Loading…</h1>;
+    return (
+      <h1 className="loading" role="status">
+        Loading…
+      </h1>
+    );
   }
   if (error) {
-    return <p>There was an error: {error.message}</p>;
+    return <p role="alert">There was an error: {error.message}</p>;
   }
 
   return (
@@ -56,7 +60,7 @@ export default function VansUserDetail() {
               </p>
             </div>
           </div>
-          <nav className="van-nav">
+          <nav className="van-nav" aria-label="Van sections">
             <NavLink
               to="."
               end

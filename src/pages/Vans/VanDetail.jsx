@@ -24,10 +24,14 @@ export default function VanDetail() {
     loadVans();
   }, [params.id]);
   if (loading) {
-    return <h1 className="loading">Loading…</h1>;
+    return (
+      <h1 className="loading" role="status">
+        Loading…
+      </h1>
+    );
   }
   if (error) {
-    return <p>There was an error: {error.message}</p>;
+    return <p role="alert">There was an error: {error.message}</p>;
   }
   const searchBack = location.state?.search || "";
   const type = location.state?.type || "all";
@@ -42,7 +46,7 @@ export default function VanDetail() {
         <span className={`van-type-badge van-span ${van.type}`}>
           {van.type}
         </span>
-        <h2>{van.name}</h2>
+        <h1>{van.name}</h1>
         <p className="van-price">
           ${van.price}
           <span className="price-per-day">/day</span>
