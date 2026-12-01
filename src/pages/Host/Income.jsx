@@ -41,21 +41,45 @@ export default function Income() {
           Last <u>30 days</u>
         </p>
         <h2 className="income-total">${total.toLocaleString("en-US")}</h2>
-        <ResponsiveContainer width="100%" height={280}>
-          <BarChart data={chartData}>
-            <XAxis dataKey="month" axisLine={false} tickLine={false} />
-            <Bar dataKey="amount" barSize={40} radius={[4, 4, 0, 0]} />
-            <YAxis
-              type="number"
-              domain={[0, 5000]}
-              ticks={[0, 1000, 2000, 3000, 4000, 5000]}
-              tickFormatter={(v) => (v === 0 ? "$0" : `$${v / 1000}k`)}
-              axisLine={false}
-              tickLine={false}
-            />
-            <CartesianGrid strokeDasharray="8 12" vertical={false} />
-          </BarChart>
-        </ResponsiveContainer>
+        <figure>
+          <div
+            role="img"
+            aria-label="Bar chart of monthly income from July to December"
+          >
+            <ResponsiveContainer width="100%" height={280}>
+              <BarChart data={chartData}>
+                <XAxis dataKey="month" axisLine={false} tickLine={false} />
+                <Bar dataKey="amount" barSize={40} radius={[4, 4, 0, 0]} />
+                <YAxis
+                  type="number"
+                  domain={[0, 5000]}
+                  ticks={[0, 1000, 2000, 3000, 4000, 5000]}
+                  tickFormatter={(v) => (v === 0 ? "$0" : `$${v / 1000}k`)}
+                  axisLine={false}
+                  tickLine={false}
+                />
+                <CartesianGrid strokeDasharray="8 12" vertical={false} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </figure>
+        <table className="visually-hidden">
+          <caption>Monthly income</caption>
+          <thead>
+            <tr>
+              <th scope="col">Month</th>
+              <th scope="col">Income</th>
+            </tr>
+          </thead>
+          <tbody>
+            {monthlyIncome.map((m) => (
+              <tr key={m.month}>
+                <td>{m.month}</td>
+                <td>${m.amount}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
         <div className="transactions-header">
           <h3>Your transactions ({transactions.length})</h3>
           <p>
