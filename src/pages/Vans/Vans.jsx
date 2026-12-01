@@ -24,6 +24,31 @@ export default function Vans() {
     loadVans();
   }, []);
 
+  function handleFilterChange(key, value) {
+    setSearchParams((prevParams) => {
+      if (value === null) {
+        prevParams.delete(key);
+      } else {
+        prevParams.set(key, value);
+      }
+      return prevParams;
+    });
+  }
+  if (loading) {
+    return (
+      <p aria-live="polite" aria-atomic="true" className="loading">
+        Loading…
+      </p>
+    );
+  }
+  if (error) {
+    return (
+      <p aria-live="assertive" aria-atomic="true">
+        There was an error: {error.message}
+      </p>
+    );
+  }
+
   const vanType = typeFilter
     ? vans.filter((van) => van.type.toLowerCase() === typeFilter)
     : vans;
@@ -49,44 +74,30 @@ export default function Vans() {
     </div>
   ));
 
-  function handleFilterChange(key, value) {
-    setSearchParams((prevParams) => {
-      if (value === null) {
-        prevParams.delete(key);
-      } else {
-        prevParams.set(key, value);
-      }
-      return prevParams;
-    });
-    if (loading) {
-      return (
-        <h1 aria-live="polite" className="loading">
-          Loading…
-        </h1>
-      );
-    }
-    if (error) {
-      return <h1 aria-live="assertive">There was an error: {error.message}</h1>;
-    }
-  }
   return (
     <Fragment>
       <div className="vans-page page">
         <h1>Explore our van options</h1>
         <div className="filters-container">
           <button
+            type="button"
+            aria-pressed={typeFilter === "simple"}
             className={`van-type-badge simple ${typeFilter === "simple" ? "selected" : ""}`}
             onClick={() => handleFilterChange("type", "simple")}
           >
             Simple
           </button>
           <button
+            type="button"
+            aria-pressed={typeFilter === "luxury"}
             className={`van-type-badge luxury ${typeFilter === "luxury" ? "selected" : " "}`}
             onClick={() => handleFilterChange("type", "luxury")}
           >
             Luxury
           </button>
           <button
+            type="button"
+            aria-pressed={typeFilter === "rugged"}
             className={`van-type-badge rugged ${typeFilter === "rugged" ? "selected" : ""}`}
             onClick={() => handleFilterChange("type", "rugged")}
           >

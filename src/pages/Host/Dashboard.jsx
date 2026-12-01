@@ -14,7 +14,7 @@ export default function Dashboard() {
               Income last <Link to="/host/income">30 days</Link>
             </p>
             <Link to="/host/income" className="details-link">
-              Details
+              Details<span className="visually-hidden"> about income</span>
             </Link>
           </div>
           <h2 className="income-total">$2,260</h2>
