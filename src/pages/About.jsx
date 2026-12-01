@@ -11,11 +11,11 @@ export default function About() {
         alt="a man on a van looking stars"
         aria-label="Van life spirit"
       />
-      <main className="main main-about">
+      <div className="main main-about">
         <h1 className="about-title">
           Don’t squeeze in a sedan when you could relax in a van.
         </h1>
-        <p className="about-decsription">
+        <p className="about-description">
           Our mission is to enliven your road trip with the perfect travel van
           rental. Our vans are recertified before each trip to ensure your
           travel plans can go off without a hitch. (Hitch costs extra 😉)
@@ -33,7 +33,7 @@ export default function About() {
             Explore our vans
           </Link>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

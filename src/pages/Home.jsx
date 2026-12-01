@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 export default function Home() {
   return (
-    <main className="main main-home">
+    <div className="main main-home">
       <h1 className="home-title">
         You got the travel plans, we got the travel vans.
       </h1>
@@ -13,6 +13,6 @@ export default function Home() {
       <Link className="link-button find-btn" to="vans">
         Find your van
       </Link>
-    </main>
+    </div>
   );
 }

@@ -142,11 +142,19 @@ p.home-description {
 }
 
 .main-home {
-  background-image: url("assets/hero.png");
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+    url("assets/hero.png");
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
   flex: 1;
+}
+
+.main-home > * {
+  width: 100%;
+  max-width: 600px;
+  margin-inline: auto;
 }
 
 .find-btn,
@@ -169,6 +177,12 @@ p.home-description {
 }
 
 /*About*/
+.main-about {
+  width: 100%;
+  max-width: 800px;
+  margin-inline: auto;
+}
+
 .about-hero {
   display: block;
   width: 100%;
