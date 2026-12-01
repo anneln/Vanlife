@@ -17,15 +17,11 @@ The Scrimba project uses a fake server (Mirage JS). I made these changes:
 
 ## Security
 
-- Firestore security rules: vans are public and read-only, reviews and user profiles can only be read by a logged-in user.
-- Nobody can write data from the app. Data is only changed from the Firebase console.
-- Host routes are protected: users who are not logged in are sent to the login page.
-- The Firebase config in the code is public by design. The security rules protect the data.
+## Security
 
-**Files:**
-
-- `src/api.js` - Firebase functions (vans, reviews, login, logout)
-- `src/components/AuthRequired.jsx` - Protected routes
+- Firebase Authentication for host login.
+- Firestore security rules: the app has read-only access, and some data requires a logged-in user.
+- Protected host routes with redirect to the login page.
 
 ## Technical Requirements
 
@@ -63,12 +59,3 @@ You can also try a second host, who has different vans and reviews:
 
 - **Email:** a@a.com
 - **Password:** p456789
-
-## Run the project
-
-```bash
-npm install
-npm run dev
-```
-
-You need your own Firebase project. Add your config in `src/api.js`.
