@@ -17,8 +17,6 @@ The Scrimba project uses a fake server (Mirage JS). I made these changes:
 
 ## Security
 
-## Security
-
 - Firebase Authentication for host login.
 - Firestore security rules: the app has read-only access, and some data requires a logged-in user.
 - Protected host routes with redirect to the login page.
